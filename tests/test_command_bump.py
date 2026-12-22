@@ -223,7 +223,7 @@ class TestCommandBump(TestCase, AssertActionMixin):
 
         title = 'This is the title'.split(' ')
         new_version, buf = cmd.run(args=self.MockArgs(title), config=config)
-        self.assertEqual('1.0.0', new_version)
+        self.assertEqual('1.0.0', str(new_version))
         expected = f'''## 1.0.0 - {now.strftime("%Y-%m-%d")} - This is the title
 
 Major:
@@ -268,7 +268,7 @@ Patch:
                 config=config,
                 root=td.dirname,
             )
-            self.assertEqual('3.0.0', new_version)
+            self.assertEqual('3.0.0', str(new_version))
             self.assertEqual(expected, buf)
             # all the changelog md files were removed
             rm_mock.assert_has_calls(
@@ -930,7 +930,7 @@ class TestCommandBumpPR(TestCase):
                 self.MockArgs([], pr=True), config=config, root=td.dirname
             )
 
-            self.assertEqual('0.2.0', new_version)
+            self.assertEqual('0.2.0', str(new_version))
 
             # Verify provider calls
             provider_mock.current_branch.assert_called_once()
@@ -1011,7 +1011,7 @@ class TestCommandBumpPR(TestCase):
                 root=td.dirname,
             )
 
-            self.assertEqual('0.2.0', new_version)
+            self.assertEqual('0.2.0', str(new_version))
 
             # Verify has_local_changes was NOT called
             provider_mock.has_local_changes.assert_not_called()
